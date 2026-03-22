@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animated Yellow Flowers</title>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            background-color: #f0f8ff;
+        }
+        .sunflower {
+            position: absolute;
+            width: 100px;
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+            100% {
+                transform: translateY(0);
+            }
+        }
+        .heart {
+            position: absolute;
+            color: red;
+            font-size: 24px;
+            animation: float-heart 3s ease-in-out infinite;
+        }
+        @keyframes float-heart {
+            0% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-50px);
+            }
+            100% {
+                transform: translateY(0);
+            }
+        }
+        .message {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 32px;
+            color: #ffa500;
+            text-shadow: 2px 2px 4px #000000;
+        }
+    </style>
+</head>
+<body>
+    <div class="message">Love is like a flower, blooming beautifully!</div>
+    <audio autoplay loop>
+        <source src="your-background-music-url.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <script>
+        const sunflowerImg = 'url-to-sunflower-image.png';
+        for (let i = 0; i < 10; i++) {
+            const sunflower = document.createElement('img');
+            sunflower.src = sunflowerImg;
+            sunflower.classList.add('sunflower');
+            sunflower.style.left = Math.random() * window.innerWidth + 'px';
+            sunflower.style.top = Math.random() * window.innerHeight + 'px';
+            document.body.appendChild(sunflower);
+        }
+
+        const heartEmoji = '❤️';
+        for (let j = 0; j < 20; j++) {
+            const heart = document.createElement('div');
+            heart.innerHTML = heartEmoji;
+            heart.classList.add('heart');
+            heart.style.left = Math.random() * window.innerWidth + 'px';
+            heart.style.top = Math.random() * window.innerHeight + 'px';
+            document.body.appendChild(heart);
+        }
+    </script>
+</body>
+</html>
